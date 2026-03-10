@@ -1,0 +1,63 @@
+version: '3'
+
+services:
+
+  kafka-demo:
+    build: ./kafka-demo
+    container_name: kafka-demo-container
+    ports:
+      - "8383:8383"
+    networks:
+      - microservices-net
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+
+
+
+#  zookeeper:
+#    image: confluentinc/cp-zookeeper:7.5.0
+#    container_name: zookeeper-container
+#    environment:
+#      ZOOKEEPER_CLIENT_PORT: 2181
+#      ZOOKEEPER_TICK_TIME: 2000
+#    ports:
+#      - "2181:2181"
+#    networks:
+#      - microservices-net
+
+#  kafka:
+#    image: confluentinc/cp-kafka:7.5.0
+#    container_name: kafka-container
+#    depends_on:
+#      - zookeeper
+#    ports:
+#      - "9092:9092"
+#    networks:
+#      - microservices-net
+#    environment:
+#      KAFKA_BROKER_ID: 1
+#      KAFKA_ZOOKEEPER_CONNECT: zookeeper-container:2181
+#
+#      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+#      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-container:9092
+#      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+#
+#      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+
+#  kafka-ui:
+#    image: provectuslabs/kafka-ui:latest
+#    container_name: kafka-ui-container
+#    ports:
+#      - "8085:8080"
+#    networks:
+#      - microservices-net
+#    depends_on:
+#      - kafka
+#    environment:
+#      KAFKA_CLUSTERS_0_NAME: local
+#      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-container:9092
+
+networks:
+  microservices-net:
+    external: true
