@@ -17,9 +17,28 @@ public class KafkaProducerService {
 
     public void sendMessage(MessageRequest request) {
 
-        log.info("Sending message: {}", request);
+        log.info("Starting to send messages");
 
-        kafkaTemplate.send("test-topic", request);
+        for (int i = 0; i < 2000; i++) {
+
+            kafkaTemplate.send("test-topic", request)
+                    .whenComplete((result, ex) -> {
+
+                        if (ex == null) {
+
+                            log.info("Message sent successfully");
+                            log.info("Topic: {}", result.getRecordMetadata().topic());
+                            log.info("Partition: {}", result.getRecordMetadata().partition());
+                            log.info("Offset: {}", result.getRecordMetadata().offset());
+
+                        } else {
+
+                            log.error("Error sending message", ex);
+
+                        }
+                    });
+
+        }
 
     }
 }
